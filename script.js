@@ -1,5 +1,5 @@
 // EDIT THESE THREE LINES with the owner's real details (country code, no + or spaces), e.g. whatsapp: "919876543210"
-const CONFIG = { whatsapp: "", phone: "", phoneDisplay: "" };
+const CONFIG = { whatsapp: "916378238657", phone: "+916378238657", phoneDisplay: "+91 63782 38657" };
 
 const phoneLine = document.getElementById("phoneLine");
 if (CONFIG.phone) {
