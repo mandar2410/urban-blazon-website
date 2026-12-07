@@ -1,0 +1,120 @@
+/* Urban Blazon. Change the palette here once and the whole site follows. */
+:root {
+  --ink: #1c2b4a;        /* text, header, footer */
+  --shirt: #fafaf8;      /* page background */
+  --mist: #e8edf4;       /* alternate section background */
+  --brass: #8f6516;      /* buttons and links, like a shirt button */
+  --brass-dark: #6f4e10;
+  --line: #c9d2e0;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+}
+
+/* Element selectors */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.65; color: var(--ink); background: var(--shirt); }
+h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: clamp(36px, 6vw, 64px); }
+h2 { font-size: clamp(28px, 4vw, 40px); }
+h3 { font-size: 21px; }
+p { margin: 0 0 1em; max-width: 62ch; }
+a { color: var(--brass); }
+a:hover { color: var(--brass-dark); }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+/* Header: sticky, laid out with flexbox */
+.site-header { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; padding: 12px 6vw; background: var(--ink); }
+.brand { font-family: var(--serif); font-size: 22px; font-weight: 700; color: #fff; text-decoration: none; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.site-header nav a { color: #e8edf4; text-decoration: none; font-weight: 500; padding: 10px 0; }
+.site-header nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 20; background: #fff; padding: 8px 12px; }
+
+/* Sections */
+.section, .hero { padding: 72px 6vw; }
+.tint { background: var(--mist); }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; min-height: 70vh; }
+.lead { font-size: 20px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+
+/* Buttons and links */
+.btn { display: inline-block; padding: 14px 26px; background: var(--brass); color: #fff; font: 600 17px var(--sans); text-decoration: none; border: 0; border-radius: 4px; cursor: pointer; }
+.btn:hover { background: var(--brass-dark); color: #fff; }
+.text-link { font-weight: 600; }
+
+/* Fabric swatches drawn in CSS. Replace with product photos when available. */
+.swatches { position: relative; height: 340px; }
+.swatch { border: 2px dashed rgba(255,255,255,.85); outline: 1px solid var(--line); border-radius: 4px; }
+.swatches .swatch { position: absolute; width: 58%; height: 62%; box-shadow: 0 2px 0 var(--line); }
+.swatches .sw-check { top: 0; left: 0; }
+.swatches .sw-print { top: 22%; right: 0; }
+.swatches .sw-formal { bottom: 0; left: 14%; }
+.sw-check { background: repeating-linear-gradient(0deg, rgba(28,43,74,.35) 0 14px, transparent 14px 28px), repeating-linear-gradient(90deg, rgba(28,43,74,.35) 0 14px, transparent 14px 28px), #fff; }
+.sw-print { background: radial-gradient(circle, var(--brass) 0 4px, transparent 5px) 0 0 / 26px 26px, #f3e9d6; }
+.sw-formal { background: repeating-linear-gradient(90deg, #1c2b4a 0 2px, #dfe6f0 2px 16px); }
+
+/* About */
+.two-col { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.facts li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.facts strong { display: block; font-family: var(--serif); font-size: 20px; }
+
+/* Product cards */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.card { background: var(--shirt); padding: 20px; border: 1px solid var(--line); }
+.card .swatch { height: 150px; margin-bottom: 16px; }
+
+/* Process: a real sequence, so numbered */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: step; }
+.steps li { counter-increment: step; padding-top: 16px; background: repeating-linear-gradient(90deg, var(--ink) 0 10px, transparent 10px 16px) no-repeat top / 100% 3px; transition: background-size .9s ease; }
+.steps li::before { content: counter(step) "."; display: block; font: 700 32px var(--serif); color: var(--brass); }
+
+/* Contact form */
+.intro { margin-bottom: 28px; }
+#enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; max-width: 760px; }
+#enquiry label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
+#enquiry .wide, #enquiry button, #formNote { grid-column: 1 / -1; }
+input, select, textarea { font: 400 17px var(--sans); padding: 12px; border: 1px solid #8a97ad; border-radius: 4px; background: #fff; color: var(--ink); width: 100%; }
+#formNote { margin: 0; min-height: 1.5em; font-weight: 500; }
+#contact #phoneLine { margin-top: 24px; }
+
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 28px 6vw; background: var(--ink); color: #e8edf4; font-size: 15px; }
+.site-footer p { margin: 0; }
+
+/* Factory photos */
+.photos { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; }
+.photos figure { margin: 0; }
+.photos img { display: block; width: 100%; height: 100%; max-height: 420px; object-fit: cover; border-radius: 4px; background: var(--mist); }
+.photos img.tall { object-position: 50% 78%; }
+figcaption { margin-top: 8px; font-size: 15px; }
+
+/* Motion: three small touches, once each, transform and opacity only */
+.card { transition: transform .25s ease; }
+.card:hover { transform: translateY(-4px); }
+@keyframes fan { from { opacity: 0; transform: translate(18%, 8%) rotate(-5deg); } to { opacity: 1; transform: none; } }
+.swatches .swatch { animation: fan .8s ease-out both; }
+.swatches .sw-print { animation-delay: .15s; }
+.swatches .sw-formal { animation-delay: .3s; }
+.js .reveal { opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease; }
+.js .reveal.in { opacity: 1; transform: none; }
+.js .steps li:not(.in) { background-size: 0 3px; }
+.steps li:nth-child(2) { transition-delay: .15s; }
+.steps li:nth-child(3) { transition-delay: .3s; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .swatches .swatch { animation: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .steps li:not(.in) { background-size: 100% 3px; }
+  .card { transition: none; }
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  .hero, .two-col, .cards, .steps, #enquiry, .photos { grid-template-columns: 1fr; }
+  .hero { min-height: 0; padding-top: 48px; }
+  .swatches { height: 260px; }
+  .section { padding: 52px 6vw; }
+  body { font-size: 16px; }
+}
